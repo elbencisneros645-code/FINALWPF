@@ -1,0 +1,117 @@
+﻿<Window x:Class="LIst_of_Online_Games.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Employee Information" Height="500" Width="900"
+        Background="#F5F5F5">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITLE -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Label Content="EMPLOYEE INFORMATION"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   HorizontalContentAlignment="Center"/>
+            <Separator/>
+        </StackPanel>
+
+        <!-- LEFT: TABLE -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+            <DataGrid x:Name="dataGrid"
+                      AutoGenerateColumns="False"
+                      SelectionChanged="dataGrid_SelectionChanged"
+                      FontSize="14"
+                      Height="320"
+                      RowBackground="White"
+                      AlternatingRowBackground="#EFEFEF"
+                      BorderThickness="1">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Employee Name" Binding="{Binding EmployeeName}" Width="*"/>
+                    <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="*"/>
+                    <DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="*"/>
+                    <DataGridTextColumn Header="Employment Type" Binding="{Binding EmploymentType}" Width="*"/> 
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Button x:Name="btnDeleteData"
+                    Content="DELETE DATA"
+                    Height="45"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Margin="0,10,0,0"
+                    IsEnabled="False"
+                    Click="btnDeleteData_Click"
+                    Background="#E57373"
+                    Foreground="White"/>
+        </StackPanel>
+
+        <!-- RIGHT: FORM -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="White"
+                Padding="15"
+                CornerRadius="8"
+                BorderBrush="#DDD"
+                BorderThickness="1">
+
+            <StackPanel>
+
+                <TextBlock Text="Employee Details"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0,0,0,15"
+                           HorizontalAlignment="Center"/>
+
+                <!-- Name -->
+                <TextBlock Text="Employee Name" FontWeight="SemiBold"/>
+                <TextBox x:Name="txtEmployeeName" Margin="0,5,0,10"/>
+
+                <!-- Address -->
+                <TextBlock Text="Address" FontWeight="SemiBold"/>
+                <TextBox x:Name="txtAddress" Margin="0,5,0,10"/>
+
+                <!-- Department -->
+                <TextBlock Text="Department" FontWeight="SemiBold"/>
+                <ComboBox x:Name="comboBoxDepartment" Margin="0,5,0,10">
+                    <ComboBoxItem Content="Information Technology"/>
+                    <ComboBoxItem Content="Human Resources"/>
+                    <ComboBoxItem Content="Finance Accounting"/>
+                    <ComboBoxItem Content="Marketing"/>
+                </ComboBox>
+
+                <!-- Employment Type -->
+                <TextBlock Text="Employment Type" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
+                    <RadioButton x:Name="rbFullTime"
+                                 Content="Full-Time"
+                                 GroupName="EmploymentType"
+                                 Margin="0,0,15,0"/>
+                    <RadioButton x:Name="rbPartTime"
+                                 Content="Part-Time"
+                                 GroupName="EmploymentType"/>
+                </StackPanel>
+
+                <!-- Save Button -->
+                <Button x:Name="btnSave"
+                        Content="SAVE"
+                        Height="45"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Click="btnSave_Click"
+                        Background="#81C784"
+                        Foreground="White"/>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
